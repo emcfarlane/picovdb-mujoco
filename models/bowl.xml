@@ -1,0 +1,17 @@
+<!-- Balls roll into a bowl. Run it from any folder, with the plugin loaded -->
+<mujoco model="bowl">
+  <asset>
+    <!-- A voxel is 5 mm wide. MuJoCo needs the content type, as the name ends with the settings -->
+    <model name="bowl" content_type="model/pvdb" file="bowl.pvdb?voxel=0.005&amp;density=700"/>
+  </asset>
+  <worldbody>
+    <light pos="0 0 2"/>
+    <geom type="plane" size="1 1 0.1"/>
+    <!-- In the file y is up. This turn makes it z. With a <freejoint/> in the body the bowl could move -->
+    <body pos="0 0 0.22" quat="0.7071 0.7071 0 0">
+      <attach model="bowl" body="shape" prefix="bowl_"/>
+    </body>
+    <body name="ball 1" pos="0.08 0 0.4"><freejoint/><geom type="sphere" size="0.03" condim="6" friction="1 0.01 0.01"/></body>
+    <body name="ball 2" pos="-0.05 0.06 0.5"><freejoint/><geom type="sphere" size="0.03" condim="6" friction="1 0.01 0.01"/></body>
+  </worldbody>
+</mujoco>

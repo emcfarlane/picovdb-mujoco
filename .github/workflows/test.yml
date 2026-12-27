@@ -1,0 +1,35 @@
+name: Test
+on: push
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  # macOS isn't here, as its machines cost ten times as much. docs/build.md says how to test there by hand.
+  linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: 3.12
+      - uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.1
+      - run: zig build test -Doptimize=ReleaseSafe
+      - run: zig build command -Doptimize=ReleaseSafe
+      # As a user gets it: the wheel, and what pip brings with it. It loads by itself, so the tests need no settings for it.
+      - run: pip wheel . --no-deps -w dist
+      - run: pip install dist/*.whl trimesh scikit-image
+      - run: python tests/run.py
+        env:
+          PICOVDB: zig-out/bin/picovdb
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-${{ matrix.os }}
+          path: dist/*.whl

@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling", "mujoco-core==4.2.0", "ziglang==0.17.1"]
+build-backend = "hatchling.build"
+
+[project]
+name = "picovdb-mujoco"
+dynamic = ["version"]
+description = "A PicoVDB plugin for MuJoCo, as an experiment"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{ name = "Edward McFarlane" }]
+# The library works only with the version of MuJoCo that it was built for. For another one change it here, above, and in
+# build.zig, and raise the version in build.zig.zon, or pip keeps the old library.
+dependencies = ["mujoco-core==4.2.0", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/emcfarlane/picovdb-mujoco"
+
+# `import mujoco` calls this. It can't be in the package itself, which may be only half imported then.
+[project.entry-points."mujoco.plugins"]
+picovdb = "picovdb_mujoco.library:load"
+
+[tool.hatch.version]
+path = "build.zig.zon"
+pattern = '\.version = "(?P<version>.+)"'
+
+[tool.hatch.build.targets.sdist]
+only-include = ["build.zig", "build.zig.zon", "src", "python"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/picovdb_mujoco"]
+
+[tool.hatch.build.targets.wheel.hooks.custom]

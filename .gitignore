@@ -1,0 +1,7 @@
+zig-pkg
+zig-out
+dist
+.zig-cache
+.venv
+__pycache__
+MUJOCO_LOG.TXT

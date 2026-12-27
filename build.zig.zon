@@ -1,0 +1,14 @@
+.{
+    .name = .picovdb_mujoco,
+    .version = "0.1.0",
+    .fingerprint = 0x924c7131d19a5cf9,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{
+        // Every tag calls itself 0.0.0, so only the hash tells them apart.
+        .picovdb = .{
+            .url = "https://github.com/emcfarlane/picovdb/archive/refs/tags/0.1.0.tar.gz",
+            .hash = "picovdb-0.0.0-Gv8Kw0CJDQCZZS9A5eETImLJhUt4iQ7bq1gYwV0G2QRY",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src", "python" },
+}
